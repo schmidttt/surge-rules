@@ -25,8 +25,8 @@
       "requested_ref": "master"
     },
     "sukka": {
-      "commit": "23305dc014debdda1a59d8c3b7c3586d59d41862",
-      "committed_at": "2026-11-27T12:14:00Z",
+      "commit": "00c58d2205eaa5990a365f2c19460d50fe3421a4",
+      "committed_at": "2026-11-28T10:10:31Z",
       "covered_by_generated": 5,
       "domain_rules": 5,
       "entries_persisted": false,
