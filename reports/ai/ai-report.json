@@ -30,8 +30,8 @@
       "requested_ref": "master"
     },
     "v2fly": {
-      "commit": "33064264cf89ee6202d70c795d0df5bcc9888114",
-      "committed_at": "2026-11-28T12:54:59Z",
+      "commit": "5f39b26c07d316fe9fcb7cda29a62b3f86c16273",
+      "committed_at": "2026-11-30T01:36:53Z",
       "repository": "v2fly/domain-list-community",
       "requested_ref": "master"
     }
