@@ -3,7 +3,7 @@
     "ai_exclude_patch": 0,
     "ai_include_patch": 2,
     "ai_output": 171,
-    "domestic_ai_reference": 129,
+    "domestic_ai_reference": 133,
     "google_ai_exclude_patch": 0,
     "google_ai_expanded": 50,
     "google_ai_include_patch": 1,
@@ -24,23 +24,23 @@
   "schema_version": 1,
   "source": {
     "sukka_audit": {
-      "commit": "00c58d2205eaa5990a365f2c19460d50fe3421a4",
-      "committed_at": "2026-11-28T10:10:31Z",
+      "commit": "eec1f4f3e8fae559751df3917333917425abb936",
+      "committed_at": "2026-12-01T08:33:33Z",
       "repository": "SukkaW/Surge",
       "requested_ref": "master"
     },
     "v2fly": {
-      "commit": "5f39b26c07d316fe9fcb7cda29a62b3f86c16273",
-      "committed_at": "2026-11-30T01:36:53Z",
+      "commit": "929dd312c5623cffd099c09e3a9b771a8641cbbe",
+      "committed_at": "2026-12-01T00:19:10Z",
       "repository": "v2fly/domain-list-community",
       "requested_ref": "master"
     }
   },
   "sukka_audit": {
     "available": true,
-    "covered_by_ai": 28,
+    "covered_by_ai": 29,
     "covered_by_google_ai": 23,
-    "domain_rules": 57,
+    "domain_rules": 58,
     "raw_not_covered_by_output": 6,
     "uncovered": 0,
     "unsupported_types": {
@@ -48,7 +48,7 @@
       "URL-REGEX": 1
     },
     "verification": {
-      "auto_resolved_count": 57,
+      "auto_resolved_count": 58,
       "catalog_decisions": [
         {
           "action": "accept-exact-host",
@@ -100,12 +100,12 @@
         }
       ],
       "covered_by_output": {
-        "AI": 28,
+        "AI": 29,
         "GoogleAI": 23
       },
       "decision_counts": {
         "accept-exact-host": 3,
-        "covered": 51,
+        "covered": 52,
         "exclude-shared-service": 1,
         "single-reference-only": 2
       },
@@ -119,10 +119,10 @@
         "network_observations_are_not_a_hard_gate": true,
         "single_reference_only_is_auto_resolved": true
       },
-      "reference_rule_count": 57,
+      "reference_rule_count": 58,
       "schema_version": 1,
       "source_rule_counts": {
-        "sukka": 57
+        "sukka": 58
       }
     }
   },

@@ -1,11 +1,11 @@
 # GoogleAI / AI 自动审查报告
 
-- v2fly 提交：`5f39b26c07d316fe9fcb7cda29a62b3f86c16273`
-- Sukka 对照提交：`00c58d2205eaa5990a365f2c19460d50fe3421a4`
+- v2fly 提交：`929dd312c5623cffd099c09e3a9b771a8641cbbe`
+- Sukka 对照提交：`eec1f4f3e8fae559751df3917333917425abb936`
 - 自动结论：`low-risk`
 - `GoogleAI.list`：51 条
 - `AI.list`：171 条
-- 国内 AI 参考集合：129 条（不发布）
+- 国内 AI 参考集合：133 条（不发布）
 - 无法安全转换或需要隔离：1 条
 
 ## 路由目标
@@ -18,7 +18,7 @@
 ## Sukka 设计对照
 
 - Sukka 的 `ai.conf` 是人工维护的混合 AI 表，本项目只用它检查覆盖情况，不直接合并条目。
-- 对照域名规则：57 条；GoogleAI 覆盖：23；AI 覆盖：28；原始范围差异：6；仍需人工：0。
+- 对照域名规则：58 条；GoogleAI 覆盖：23；AI 覆盖：29；原始范围差异：6；仍需人工：0。
 - Sukka 非域名类型：`{'DOMAIN-KEYWORD': 2, 'URL-REGEX': 1}`。
 
 ## 隔离条目
