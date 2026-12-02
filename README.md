@@ -118,11 +118,10 @@ Surge 中必须先引用 GameCN。
   需要区分同一域名的不同端口时，可使用
   `AND,((DOMAIN,域名),(DEST-PORT,端口))`，端口必须是 1–65535 的单个整数。
   同一域名不得同时保留不限定端口的域名规则或覆盖它的后缀规则。
-  Mobai 的接入域名 `er8mm.mobaiemby.site` 与推流域名
-  `fw1csvwe.mobaiemby.site` 均仅收录 443 端口。
+  Mobai 的接入域名 `er8mm.mobaiemby.site` 仅收录 443 端口。
 - Emby 为手工维护的代理列表，指向独立的手动策略组；示例中的
-  `📺 Emby` 应与配置中的完整策略组名称一致。上述两个 Mobai 域名的 80 端口走代理，
-  443 端口走直连；`mygms.mobaiemby.site` 的 443 端口走代理。
+  `📺 Emby` 应与配置中的完整策略组名称一致。`er8mm.mobaiemby.site` 的 80 端口、
+  `fw1csvwe.mobaiemby.site` 的 80 和 443 端口，以及 `mygms.mobaiemby.site` 的 443 端口走代理。
   其他入口优先使用精确主机，避免扩大到父域名。
   两张表都应早于其他国际流媒体、下载、CDN 与国内/最终兜底规则，
   代理表放在直连表之前。播放跳转到其他主机后，按新主机重新匹配规则。

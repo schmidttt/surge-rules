@@ -1,8 +1,8 @@
 # NAME: schmidttt's 115 Emby Ruleset
 # AUTHOR: schmidttt
 # REPO: https://github.com/schmidttt/surge-rules
-# UPDATED: 2026.12.02 14:31:09
-# TOTAL: 35
+# UPDATED: 2026.12.02 15:21:53
+# TOTAL: 34
 #
 # ======== 手工维护域名 ========
 DOMAIN-SUFFIX,115.cn
@@ -31,7 +31,6 @@ DOMAIN,mwyy.abharuto.online
 DOMAIN,fe.taotu.ink
 AND,((DOMAIN,rp-emby.yx1314.de5.net),(DEST-PORT,80))
 AND,((DOMAIN,er8mm.mobaiemby.site),(DEST-PORT,443))
-AND,((DOMAIN,fw1csvwe.mobaiemby.site),(DEST-PORT,443))
 #
 # ======== 精确 CDN 线路 ========
 DOMAIN,cdn.wenjian.de
