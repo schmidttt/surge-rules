@@ -1,6 +1,6 @@
 # GoogleCN 自动审查报告
 
-- v2fly 提交：`929dd312c5623cffd099c09e3a9b771a8641cbbe`
+- v2fly 提交：`f3813aaebe12433cbbe0489cdc0fdec72e677aa7`
 - 自动结论：`low-risk`
 - 已批准：35 条
 - 自动排除：69 条

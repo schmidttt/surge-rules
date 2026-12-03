@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -11,6 +12,18 @@ SPEC = importlib.util.spec_from_file_location("merge_low_risk", SCRIPT_PATH)
 MODULE = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 SPEC.loader.exec_module(MODULE)
+
+
+RUNS_API = "repos/owner/repo/actions/workflows/validate-repository.yml/runs?"
+RUN_API = "repos/owner/repo/actions/runs/"
+
+
+def is_validation_search(args):
+    return args[0] == "api" and args[1].startswith(RUNS_API)
+
+
+def validation_runs(*runs):
+    return json.dumps({"workflow_runs": runs})
 
 
 class AutoMergeTests(unittest.TestCase):
@@ -71,11 +84,11 @@ class AutoMergeTests(unittest.TestCase):
 
     def test_pr_check_waits_for_approval_to_propagate_before_merging(self):
         calls = []
+        sleeps = []
         states = iter(
-            [
-                ("completed", "action_required"),
-                ("completed", "action_required"),
-                ("queued", ""),
+            [("completed", "action_required")] * 2
+            + [("queued", "")] * 30
+            + [
                 ("in_progress", ""),
                 ("completed", "success"),
             ]
@@ -89,23 +102,21 @@ class AutoMergeTests(unittest.TestCase):
                 return "rules/Google/Google.list\nreports/google/change-assessment.json\n"
             if args[:2] == ["api", "repos/owner/repo/git/ref/heads/main"]:
                 return "base123\n"
-            if args[:2] == ["run", "list"]:
-                return json.dumps(
-                    [
-                        {
-                            "databaseId": 99,
-                            "headSha": "abc123",
-                            "status": "queued",
-                            "conclusion": "",
-                        }
-                    ]
+            if is_validation_search(args):
+                return validation_runs(
+                    {
+                        "id": 99,
+                        "head_sha": "abc123",
+                        "status": "queued",
+                        "conclusion": "",
+                    }
                 )
-            if args[:2] == ["run", "view"]:
+            if args[0] == "api" and args[1].startswith(RUN_API):
                 status, conclusion = next(states)
                 return json.dumps({"status": status, "conclusion": conclusion})
             return ""
 
-        result = self.call_merge(fake_runner)
+        result = self.call_merge(fake_runner, sleeps.append)
         self.assertEqual(result, "abc123")
         approval = [
             "api",
@@ -114,8 +125,9 @@ class AutoMergeTests(unittest.TestCase):
             "repos/owner/repo/actions/runs/99/approve",
         ]
         self.assertEqual(calls.count(approval), 1)
-        views = [i for i, args in enumerate(calls) if args[:3] == ["run", "view", "99"]]
-        self.assertEqual(len(views), 5)
+        views = [i for i, args in enumerate(calls) if args == ["api", RUN_API + "99"]]
+        self.assertEqual(len(views), 34)
+        self.assertGreater(sum(sleeps), 15 * 60)
         self.assertLess(views[0], calls.index(approval))
         self.assertLess(calls.index(approval), views[1])
         checks = next(i for i, args in enumerate(calls) if args[:2] == ["pr", "checks"])
@@ -128,13 +140,14 @@ class AutoMergeTests(unittest.TestCase):
 
     def test_delayed_pr_validation_run_is_found_for_expected_head(self):
         calls = []
-        other_run = {"databaseId": 98, "headSha": "other"}
-        expected_run = {"databaseId": 99, "headSha": "abc123"}
+        sleeps = []
+        other_run = {"id": 98, "head_sha": "other"}
+        expected_run = {"id": 99, "head_sha": "abc123"}
 
         def fake_runner(args):
             calls.append(list(args))
-            runs = [other_run, expected_run] if len(calls) == 74 else [other_run]
-            return json.dumps(runs)
+            runs = [other_run, expected_run] if len(calls) == 42 else [other_run]
+            return validation_runs(*runs)
 
         result = MODULE.find_pr_validation_run(
             "owner/repo",
@@ -142,10 +155,20 @@ class AutoMergeTests(unittest.TestCase):
             "automation/google-rules-sync",
             "abc123",
             fake_runner,
-            lambda _: None,
+            sleeps.append,
         )
         self.assertEqual(result, expected_run)
-        self.assertEqual(len(calls), 74)
+        self.assertEqual(len(calls), 42)
+        self.assertGreater(sum(sleeps), 20 * 60)
+        self.assertTrue(all(is_validation_search(args) for args in calls))
+        self.assertEqual(
+            parse_qs(urlparse(calls[0][1]).query),
+            {
+                "branch": ["automation/google-rules-sync"],
+                "event": ["pull_request"],
+                "head_sha": ["abc123"],
+            },
+        )
 
     def test_already_successful_pr_check_is_not_approved_again(self):
         calls = []
@@ -158,16 +181,14 @@ class AutoMergeTests(unittest.TestCase):
                 return "rules/Google/Google.list\n"
             if args[:2] == ["api", "repos/owner/repo/git/ref/heads/main"]:
                 return "base123\n"
-            if args[:2] == ["run", "list"]:
-                return json.dumps(
-                    [
-                        {
-                            "databaseId": 99,
-                            "headSha": "abc123",
-                            "status": "completed",
-                            "conclusion": "success",
-                        }
-                    ]
+            if is_validation_search(args):
+                return validation_runs(
+                    {
+                        "id": 99,
+                        "head_sha": "abc123",
+                        "status": "completed",
+                        "conclusion": "success",
+                    }
                 )
             return ""
 
@@ -186,16 +207,14 @@ class AutoMergeTests(unittest.TestCase):
                 return "rules/Google/Google.list\n"
             if args[:2] == ["api", "repos/owner/repo/git/ref/heads/main"]:
                 return "base123\n"
-            if args[:2] == ["run", "list"]:
-                return json.dumps(
-                    [
-                        {
-                            "databaseId": 99,
-                            "headSha": "abc123",
-                            "status": "completed",
-                            "conclusion": "failure",
-                        }
-                    ]
+            if is_validation_search(args):
+                return validation_runs(
+                    {
+                        "id": 99,
+                        "head_sha": "abc123",
+                        "status": "completed",
+                        "conclusion": "failure",
+                    }
                 )
             return ""
 
@@ -216,7 +235,7 @@ class AutoMergeTests(unittest.TestCase):
 
         with self.assertRaisesRegex(MODULE.AutoMergeError, "outside the allowed paths"):
             self.call_merge(fake_runner)
-        self.assertFalse(any(args[:2] == ["run", "list"] for args in calls))
+        self.assertFalse(any(is_validation_search(args) for args in calls))
         self.assertFalse(any(args[:2] == ["pr", "merge"] for args in calls))
 
     def test_unexpected_branch_or_generated_head_blocks_before_validation(self):
@@ -235,7 +254,7 @@ class AutoMergeTests(unittest.TestCase):
             with self.subTest(metadata=metadata):
                 with self.assertRaisesRegex(MODULE.AutoMergeError, message):
                     self.call_merge(fake_runner)
-                self.assertFalse(any(args[:2] == ["run", "list"] for args in calls))
+                self.assertFalse(any(is_validation_search(args) for args in calls))
 
     def test_head_change_after_validation_blocks_merge(self):
         calls = []
@@ -253,16 +272,14 @@ class AutoMergeTests(unittest.TestCase):
                 return "rules/Google/Google.list\n"
             if args[:2] == ["api", "repos/owner/repo/git/ref/heads/main"]:
                 return "base123\n"
-            if args[:2] == ["run", "list"]:
-                return json.dumps(
-                    [
-                        {
-                            "databaseId": 99,
-                            "headSha": "abc123",
-                            "status": "completed",
-                            "conclusion": "success",
-                        }
-                    ]
+            if is_validation_search(args):
+                return validation_runs(
+                    {
+                        "id": 99,
+                        "head_sha": "abc123",
+                        "status": "completed",
+                        "conclusion": "success",
+                    }
                 )
             return ""
 
@@ -290,16 +307,14 @@ class AutoMergeTests(unittest.TestCase):
                 return "rules/BiliBili/BiliBili.list\n"
             if args[:2] == ["api", "repos/owner/repo/commits/def456"]:
                 return "abc123\nbase456\n"
-            if args[:2] == ["run", "list"]:
-                return json.dumps(
-                    [
-                        {
-                            "databaseId": 100,
-                            "headSha": "def456",
-                            "status": "completed",
-                            "conclusion": "success",
-                        }
-                    ]
+            if is_validation_search(args):
+                return validation_runs(
+                    {
+                        "id": 100,
+                        "head_sha": "def456",
+                        "status": "completed",
+                        "conclusion": "success",
+                    }
                 )
             return ""
 
@@ -363,20 +378,22 @@ class AutoMergeTests(unittest.TestCase):
                 return "reports/bilibili/bilibili-report.json\n"
             if args[:2] == ["api", "repos/owner/repo/commits/def456"]:
                 return "abc123\nbase456\n"
-            if args[:2] == ["run", "list"]:
-                return json.dumps(
-                    [
-                        {"databaseId": 100, "headSha": "def456", "status": "queued"},
-                        {"databaseId": 99, "headSha": "abc123", "status": "queued"},
-                    ]
+            if is_validation_search(args):
+                return validation_runs(
+                    {"id": 100, "head_sha": "def456", "status": "queued"},
+                    {"id": 99, "head_sha": "abc123", "status": "queued"},
                 )
-            if args[:2] == ["run", "view"]:
+            if args[0] == "api" and args[1].startswith(RUN_API):
                 return json.dumps({"status": "completed", "conclusion": "success"})
             return ""
 
         result = self.call_merge(fake_runner)
         self.assertEqual(result, "def456")
-        polled = [args[2] for args in calls if args[:2] == ["run", "view"]]
+        polled = [
+            args[1].removeprefix(RUN_API)
+            for args in calls
+            if args[0] == "api" and args[1].startswith(RUN_API)
+        ]
         self.assertEqual(polled, ["99", "100"])
         merge = next(args for args in calls if args[:2] == ["pr", "merge"])
         self.assertIn("def456", merge)
@@ -401,22 +418,20 @@ class AutoMergeTests(unittest.TestCase):
                 return "rules/YouTube/YouTube.list\n"
             if args[:2] == ["api", "repos/owner/repo/commits/def456"]:
                 return "abc123\nbase456\n"
-            if args[:2] == ["run", "list"]:
-                return json.dumps(
-                    [
-                        {
-                            "databaseId": 100,
-                            "headSha": "def456",
-                            "status": "completed",
-                            "conclusion": "success",
-                        },
-                        {
-                            "databaseId": 99,
-                            "headSha": "abc123",
-                            "status": "completed",
-                            "conclusion": "success",
-                        },
-                    ]
+            if is_validation_search(args):
+                return validation_runs(
+                    {
+                        "id": 100,
+                        "head_sha": "def456",
+                        "status": "completed",
+                        "conclusion": "success",
+                    },
+                    {
+                        "id": 99,
+                        "head_sha": "abc123",
+                        "status": "completed",
+                        "conclusion": "success",
+                    },
                 )
             if args[:2] == ["pr", "merge"]:
                 merge_calls += 1

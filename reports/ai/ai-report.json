@@ -2,14 +2,14 @@
   "counts": {
     "ai_exclude_patch": 0,
     "ai_include_patch": 2,
-    "ai_output": 171,
+    "ai_output": 175,
     "domestic_ai_reference": 133,
     "google_ai_exclude_patch": 0,
     "google_ai_expanded": 50,
     "google_ai_include_patch": 1,
     "google_ai_output": 51,
     "google_partition_excluded": 50,
-    "overseas_ai_expanded": 220,
+    "overseas_ai_expanded": 224,
     "overseas_ai_unsupported": 1
   },
   "policy": {
@@ -24,14 +24,14 @@
   "schema_version": 1,
   "source": {
     "sukka_audit": {
-      "commit": "eec1f4f3e8fae559751df3917333917425abb936",
-      "committed_at": "2026-12-01T08:33:33Z",
+      "commit": "064d26adb4b17d25081c16bbfbf0b685e18fa3ad",
+      "committed_at": "2026-12-02T11:54:49Z",
       "repository": "SukkaW/Surge",
       "requested_ref": "master"
     },
     "v2fly": {
-      "commit": "929dd312c5623cffd099c09e3a9b771a8641cbbe",
-      "committed_at": "2026-12-01T00:19:10Z",
+      "commit": "f3813aaebe12433cbbe0489cdc0fdec72e677aa7",
+      "committed_at": "2026-12-02T09:22:07Z",
       "repository": "v2fly/domain-list-community",
       "requested_ref": "master"
     }
@@ -134,11 +134,11 @@
     }
   ],
   "verification": {
-    "auto_resolved_count": 272,
+    "auto_resolved_count": 276,
     "automatic_decision_counts": {
       "excluded-domestic-partition": 0,
       "excluded-google-partition": 50,
-      "published-ai": 171,
+      "published-ai": 175,
       "published-googleai": 51
     },
     "manual_review": [

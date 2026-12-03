@@ -9,13 +9,13 @@ import subprocess
 import time
 from pathlib import Path, PurePosixPath
 from typing import Callable, Mapping, Optional, Sequence
-from urllib.parse import urlparse
+from urllib.parse import quote, urlencode, urlparse
 
 
 GhRunner = Callable[[Sequence[str]], str]
 Sleeper = Callable[[float], None]
-VALIDATION_POLL_INTERVAL = 5
-VALIDATION_POLL_ATTEMPTS = 120
+VALIDATION_POLL_INTERVAL = 30
+VALIDATION_POLL_ATTEMPTS = 90
 
 
 class AutoMergeError(RuntimeError):
@@ -262,35 +262,26 @@ def find_pr_validation_run(
     sleeper: Sleeper,
     attempts: int = VALIDATION_POLL_ATTEMPTS,
 ) -> Mapping[str, object]:
-    for _ in range(attempts):
-        output = gh_runner(
-            [
-                "run",
-                "list",
-                "--repo",
-                repository,
-                "--workflow",
-                workflow,
-                "--branch",
-                branch,
-                "--event",
-                "pull_request",
-                "--limit",
-                "20",
-                "--json",
-                "databaseId,headSha,status,conclusion,url",
-            ]
-        )
+    # Filter by commit in GitHub, and use one REST request per poll across sync jobs.
+    query = urlencode(
+        {"branch": branch, "event": "pull_request", "head_sha": head_sha}
+    )
+    endpoint = "repos/{}/actions/workflows/{}/runs?{}".format(
+        repository, quote(workflow, safe=""), query
+    )
+    for poll in range(attempts + 1):
+        if poll:
+            sleeper(VALIDATION_POLL_INTERVAL)
         try:
-            runs = json.loads(output)
+            payload = json.loads(gh_runner(["api", endpoint]))
         except (ValueError, json.JSONDecodeError) as exc:
             raise AutoMergeError("could not parse validation runs") from exc
+        runs = payload.get("workflow_runs") if isinstance(payload, dict) else None
         if not isinstance(runs, list):
-            raise AutoMergeError("validation runs response must be a list")
+            raise AutoMergeError("validation response is missing workflow_runs")
         for run in runs:
-            if isinstance(run, dict) and run.get("headSha") == head_sha:
+            if isinstance(run, dict) and run.get("head_sha") == head_sha:
                 return run
-        sleeper(VALIDATION_POLL_INTERVAL)
     raise AutoMergeError("pull request validation did not start for {}".format(head_sha))
 
 
@@ -306,24 +297,15 @@ def approve_and_wait_for_validation(
     run = find_pr_validation_run(
         repository, workflow, branch, head_sha, gh_runner, sleeper
     )
-    run_id = str(run.get("databaseId", ""))
-    if not run_id:
+    run_id = run.get("id")
+    if not isinstance(run_id, int) or run_id <= 0:
         raise AutoMergeError("validation run is missing its database ID")
+    endpoint = "repos/{}/actions/runs/{}".format(repository, run_id)
     approval_requested = False
     for poll in range(VALIDATION_POLL_ATTEMPTS + 1):
         if poll:
             sleeper(VALIDATION_POLL_INTERVAL)
-            output = gh_runner(
-                [
-                    "run",
-                    "view",
-                    run_id,
-                    "--repo",
-                    repository,
-                    "--json",
-                    "status,conclusion",
-                ]
-            )
+            output = gh_runner(["api", endpoint])
             try:
                 run = json.loads(output)
             except ValueError as exc:
@@ -337,14 +319,7 @@ def approve_and_wait_for_validation(
         if conclusion == "action_required":
             # GitHub can still report the previous attempt after accepting approval.
             if not approval_requested:
-                gh_runner(
-                    [
-                        "api",
-                        "--method",
-                        "POST",
-                        "repos/{}/actions/runs/{}/approve".format(repository, run_id),
-                    ]
-                )
+                gh_runner(["api", "--method", "POST", endpoint + "/approve"])
                 approval_requested = True
         elif run.get("status") == "completed":
             raise AutoMergeError(
