@@ -62,7 +62,7 @@ class WorkflowContractTests(unittest.TestCase):
     def test_sync_workflows_use_only_trusted_triggers_and_explicit_permissions(self):
         for name in SYNC_CONTRACTS:
             text = (WORKFLOW_ROOT / name).read_text(encoding="utf-8")
-            trigger = text.split("concurrency:", 1)[0]
+            trigger = text.split("\njobs:", 1)[0]
             with self.subTest(workflow=name):
                 self.assertIn("workflow_dispatch:", trigger)
                 self.assertIn("schedule:", trigger)
@@ -79,6 +79,26 @@ class WorkflowContractTests(unittest.TestCase):
                     "pull-requests: write",
                 ):
                     self.assertIn(permission, text)
+
+    def test_sync_jobs_share_queue_and_check_out_latest_main(self):
+        for name in SYNC_CONTRACTS:
+            text = (WORKFLOW_ROOT / name).read_text(encoding="utf-8")
+            trigger, jobs = text.split("\njobs:", 1)
+            job_header, steps = jobs.split("\n    steps:", 1)
+            with self.subTest(workflow=name):
+                self.assertNotIn("\nconcurrency:", trigger)
+                self.assertIn(
+                    "\n    concurrency:\n"
+                    "      group: rules-sync-main\n"
+                    "      queue: max\n"
+                    "      cancel-in-progress: false\n",
+                    job_header,
+                )
+                checkout = steps.split("      - name: Set up Python", 1)[0]
+                self.assertIn(
+                    '          ref: ${{ github.event.repository.default_branch }}\n',
+                    checkout,
+                )
 
     def test_sync_workflows_find_only_open_prs(self):
         for name in SYNC_CONTRACTS:
