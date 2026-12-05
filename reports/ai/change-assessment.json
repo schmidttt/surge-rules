@@ -1,11 +1,16 @@
 {
-  "actual_change_ratio": 0.0,
-  "added": [],
-  "added_count": 0,
+  "actual_change_ratio": 0.017699,
+  "added": [
+    "AI:DOMAIN-SUFFIX,openaimerge.com",
+    "AI:DOMAIN-SUFFIX,searchgpt.com",
+    "AI:DOMAIN,o207216.ingest.sentry.io",
+    "AI:DOMAIN,o207216.ingest.us.sentry.io"
+  ],
+  "added_count": 4,
   "auto_merge_eligible": true,
   "baseline_rules": 226,
   "classification": "low-risk",
-  "generated_rules": 226,
+  "generated_rules": 230,
   "previous_sukka_manual_review_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "previous_sukka_uncovered": 0,
   "reasons": [],
