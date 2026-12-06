@@ -18,8 +18,8 @@
   },
   "schema_version": 3,
   "sukka": {
-    "commit": "35c070a79c822af28982852356d108e0da592eb6",
-    "committed_at": "2026-12-04T14:49:06Z",
+    "commit": "113b673c49d9cbca97e4d1bcda02b106cc56ca02",
+    "committed_at": "2026-12-05T16:28:41Z",
     "global_google": {
       "counts": {
         "google_ai": 1,
