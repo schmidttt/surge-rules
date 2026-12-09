@@ -21,8 +21,8 @@
   "schema_version": 1,
   "unsupported_omitted": [],
   "v2fly": {
-    "commit": "3b638b55da25c985a89e9e00fe124030dea87eab",
-    "committed_at": "2026-12-05T03:27:27Z",
+    "commit": "9841dd80a8f23c0281e7c8f1d568037694b3b40c",
+    "committed_at": "2026-12-08T07:08:11Z",
     "list": "bilibili",
     "repository": "v2fly/domain-list-community",
     "requested_ref": "master"
