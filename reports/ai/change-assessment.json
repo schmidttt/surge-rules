@@ -1,11 +1,14 @@
 {
-  "actual_change_ratio": 0.0,
-  "added": [],
-  "added_count": 0,
+  "actual_change_ratio": 0.008696,
+  "added": [
+    "AI:DOMAIN-SUFFIX,qwen.ai",
+    "AI:DOMAIN-SUFFIX,qwenlm.ai"
+  ],
+  "added_count": 2,
   "auto_merge_eligible": true,
   "baseline_rules": 230,
   "classification": "low-risk",
-  "generated_rules": 230,
+  "generated_rules": 232,
   "previous_sukka_manual_review_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "previous_sukka_uncovered": 0,
   "reasons": [],
