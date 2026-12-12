@@ -23,12 +23,12 @@
     "ads_tagged_in_source": 54,
     "cn_tagged_in_source": 126,
     "exclude_patch": 0,
-    "google_deepmind_unique": 50,
-    "google_expanded": 1126,
-    "google_unique": 1126,
+    "google_deepmind_unique": 57,
+    "google_expanded": 1133,
+    "google_unique": 1133,
     "include_patch": 0,
     "main_output": 896,
-    "product_exact_excluded": 228,
+    "product_exact_excluded": 235,
     "unsupported_regexp_omitted": 2,
     "youtube_unique": 178
   },
@@ -55,8 +55,8 @@
     "regexp:^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$"
   ],
   "v2fly": {
-    "commit": "af726614e140010acaafbc8f2c26899ba048de1e",
-    "committed_at": "2026-12-10T04:00:35Z",
+    "commit": "51adeaf86cb21c3a32963d9f4a42e2e3d29f7f9c",
+    "committed_at": "2026-12-12T08:35:23Z",
     "repository": "v2fly/domain-list-community",
     "requested_ref": "master"
   },
