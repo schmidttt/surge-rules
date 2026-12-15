@@ -20,14 +20,14 @@
         "USER-AGENT": 7
       },
       "not_covered_by_generated_count": 3,
-      "only_generated_count": 2,
+      "only_generated_count": 3,
       "only_reference_count": 3,
       "repository": "blackmatrix7/ios_rule_script",
       "requested_ref": "master"
     },
     "sukka": {
-      "commit": "29005b65d6727d17c4fc30672389fcecaace9e75",
-      "committed_at": "2026-12-08T09:22:38Z",
+      "commit": "102762a0ad4c6be6c749762bf0eba2ac006d09ae",
+      "committed_at": "2026-12-14T09:37:50Z",
       "covered_by_generated": 9,
       "domain_rules": 9,
       "entries_persisted": false,

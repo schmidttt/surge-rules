@@ -1,12 +1,14 @@
 {
-  "actual_change_count": 0,
-  "actual_change_ratio": 0.0,
-  "added": [],
-  "added_count": 0,
+  "actual_change_count": 1,
+  "actual_change_ratio": 0.005618,
+  "added": [
+    "DOMAIN-SUFFIX,youtube-3rd-party.com"
+  ],
+  "added_count": 1,
   "auto_merge_eligible": true,
   "baseline_rules": 178,
   "classification": "low-risk",
-  "generated_rules": 178,
+  "generated_rules": 179,
   "previous_reference_manual_review_count": 0,
   "previous_reference_manual_review_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "product": "YouTube",

@@ -4,13 +4,13 @@
     "cn_tagged_in_source": 1,
     "exclude_patch": 0,
     "include_patch": 0,
-    "output": 178,
-    "source_expanded": 178,
-    "source_unique": 178
+    "output": 179,
+    "source_expanded": 179,
+    "source_unique": 179
   },
   "product": "YouTube",
   "safety": {
-    "actual_change_ratio": 0.0,
+    "actual_change_ratio": 0.005618,
     "auto_merge_eligible": true,
     "blackmatrix_auto_merged": false,
     "formal_upstream": "v2fly/domain-list-community",
@@ -22,16 +22,16 @@
   "schema_version": 1,
   "unsupported_omitted": [],
   "v2fly": {
-    "commit": "51adeaf86cb21c3a32963d9f4a42e2e3d29f7f9c",
-    "committed_at": "2026-12-12T08:35:23Z",
+    "commit": "ed62611d7bee44136a630e233c29e4cd07cf155c",
+    "committed_at": "2026-12-15T09:08:52Z",
     "list": "youtube",
     "repository": "v2fly/domain-list-community",
     "requested_ref": "master"
   },
   "verification": {
-    "auto_resolved_count": 178,
+    "auto_resolved_count": 179,
     "automatic_decision_counts": {
-      "published": 178
+      "published": 179
     },
     "manual_review": [],
     "manual_review_count": 0,
