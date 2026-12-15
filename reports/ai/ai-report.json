@@ -2,14 +2,14 @@
   "counts": {
     "ai_exclude_patch": 0,
     "ai_include_patch": 2,
-    "ai_output": 182,
+    "ai_output": 183,
     "domestic_ai_reference": 131,
     "google_ai_exclude_patch": 0,
-    "google_ai_expanded": 57,
+    "google_ai_expanded": 58,
     "google_ai_include_patch": 1,
-    "google_ai_output": 58,
-    "google_partition_excluded": 57,
-    "overseas_ai_expanded": 238,
+    "google_ai_output": 59,
+    "google_partition_excluded": 58,
+    "overseas_ai_expanded": 240,
     "overseas_ai_unsupported": 1
   },
   "policy": {
@@ -24,14 +24,14 @@
   "schema_version": 1,
   "source": {
     "sukka_audit": {
-      "commit": "29005b65d6727d17c4fc30672389fcecaace9e75",
-      "committed_at": "2026-12-08T09:22:38Z",
+      "commit": "102762a0ad4c6be6c749762bf0eba2ac006d09ae",
+      "committed_at": "2026-12-14T09:37:50Z",
       "repository": "SukkaW/Surge",
       "requested_ref": "master"
     },
     "v2fly": {
-      "commit": "51adeaf86cb21c3a32963d9f4a42e2e3d29f7f9c",
-      "committed_at": "2026-12-12T08:35:23Z",
+      "commit": "ed62611d7bee44136a630e233c29e4cd07cf155c",
+      "committed_at": "2026-12-15T09:08:52Z",
       "repository": "v2fly/domain-list-community",
       "requested_ref": "master"
     }
@@ -39,9 +39,9 @@
   "sukka_audit": {
     "available": true,
     "covered_by_ai": 29,
-    "covered_by_google_ai": 23,
+    "covered_by_google_ai": 24,
     "domain_rules": 58,
-    "raw_not_covered_by_output": 6,
+    "raw_not_covered_by_output": 5,
     "uncovered": 0,
     "unsupported_types": {
       "DOMAIN-KEYWORD": 2,
@@ -75,18 +75,6 @@
           "target": "GoogleAI"
         },
         {
-          "action": "accept-exact-host",
-          "evidence": [
-            "https://g.ai/"
-          ],
-          "identity": "domain:g.ai",
-          "reason": "the-exact-host-redirects-to-a-google-ai-search-entry",
-          "sources": [
-            "sukka"
-          ],
-          "target": "GoogleAI"
-        },
-        {
           "action": "exclude-shared-service",
           "evidence": [
             "https://docs.github.com/en/rest"
@@ -101,11 +89,11 @@
       ],
       "covered_by_output": {
         "AI": 29,
-        "GoogleAI": 23
+        "GoogleAI": 24
       },
       "decision_counts": {
-        "accept-exact-host": 3,
-        "covered": 52,
+        "accept-exact-host": 2,
+        "covered": 53,
         "exclude-shared-service": 1,
         "single-reference-only": 2
       },
@@ -134,12 +122,12 @@
     }
   ],
   "verification": {
-    "auto_resolved_count": 297,
+    "auto_resolved_count": 300,
     "automatic_decision_counts": {
       "excluded-domestic-partition": 0,
-      "excluded-google-partition": 57,
-      "published-ai": 182,
-      "published-googleai": 58
+      "excluded-google-partition": 58,
+      "published-ai": 183,
+      "published-googleai": 59
     },
     "manual_review": [
       {

@@ -1,11 +1,14 @@
 {
-  "actual_change_ratio": 0.0,
-  "added": [],
-  "added_count": 0,
+  "actual_change_ratio": 0.008333,
+  "added": [
+    "AI:DOMAIN-SUFFIX,undetectable.ai",
+    "GoogleAI:DOMAIN-SUFFIX,g.ai"
+  ],
+  "added_count": 2,
   "auto_merge_eligible": true,
   "baseline_rules": 240,
   "classification": "low-risk",
-  "generated_rules": 240,
+  "generated_rules": 242,
   "previous_sukka_manual_review_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "previous_sukka_uncovered": 0,
   "reasons": [],
