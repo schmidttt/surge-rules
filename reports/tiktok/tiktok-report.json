@@ -22,8 +22,8 @@
   "schema_version": 1,
   "unsupported_omitted": [],
   "v2fly": {
-    "commit": "51adeaf86cb21c3a32963d9f4a42e2e3d29f7f9c",
-    "committed_at": "2026-12-12T08:35:23Z",
+    "commit": "ed62611d7bee44136a630e233c29e4cd07cf155c",
+    "committed_at": "2026-12-15T09:08:52Z",
     "list": "tiktok",
     "repository": "v2fly/domain-list-community",
     "requested_ref": "master"
