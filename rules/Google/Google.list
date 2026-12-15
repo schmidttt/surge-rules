@@ -1,8 +1,8 @@
 # NAME: schmidttt's Google Ruleset
 # AUTHOR: schmidttt
 # REPO: https://github.com/schmidttt/surge-rules
-# UPDATED: 2026.12.12 16:35:23
-# TOTAL: 896
+# UPDATED: 2026.12.15 17:08:52
+# TOTAL: 897
 #
 # ======== 上游同步规则 ========
 DOMAIN,2mdn-cn.net
@@ -405,6 +405,7 @@ DOMAIN-SUFFIX,docs.new
 DOMAIN-SUFFIX,doubleclick-cn.net
 DOMAIN-SUFFIX,doubleclick.cn
 DOMAIN-SUFFIX,doubleclick.com
+DOMAIN-SUFFIX,doubleclick.ne.jp
 DOMAIN-SUFFIX,doubleclick.net
 DOMAIN-SUFFIX,episodic.com
 DOMAIN-SUFFIX,fastlane.ci

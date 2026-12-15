@@ -1,12 +1,14 @@
 {
-  "actual_change_count": 0,
-  "actual_change_ratio": 0.0,
-  "added": [],
-  "added_count": 0,
+  "actual_change_count": 1,
+  "actual_change_ratio": 0.001116,
+  "added": [
+    "DOMAIN-SUFFIX,doubleclick.ne.jp"
+  ],
+  "added_count": 1,
   "auto_merge_eligible": true,
   "baseline_rules": 896,
   "classification": "low-risk",
-  "generated_rules": 896,
+  "generated_rules": 897,
   "increased_reference_manual_review": {},
   "previous_reference_manual_review": {
     "manual_review": 12,

@@ -18,8 +18,8 @@
   },
   "schema_version": 3,
   "sukka": {
-    "commit": "29005b65d6727d17c4fc30672389fcecaace9e75",
-    "committed_at": "2026-12-08T09:22:38Z",
+    "commit": "102762a0ad4c6be6c749762bf0eba2ac006d09ae",
+    "committed_at": "2026-12-14T09:37:50Z",
     "global_google": {
       "counts": {
         "google_ai": 1,
@@ -32,9 +32,9 @@
     },
     "google_ai": {
       "counts": {
-        "google_ai": 23,
+        "google_ai": 24,
         "google_main": 2,
-        "needs_review": 1,
+        "needs_review": 0,
         "youtube": 0
       },
       "entries_persisted": false,
