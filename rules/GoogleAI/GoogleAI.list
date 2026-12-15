@@ -1,8 +1,8 @@
 # NAME: schmidttt's GoogleAI Ruleset
 # AUTHOR: schmidttt
 # REPO: https://github.com/schmidttt/surge-rules
-# UPDATED: 2026.12.12 16:35:23
-# TOTAL: 58
+# UPDATED: 2026.12.15 17:08:52
+# TOTAL: 59
 #
 # ======== 上游同步规则 ========
 DOMAIN,ai.google.dev
@@ -41,6 +41,7 @@ DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,deepmind.google
 DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,flow.google.com
+DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,geller-pa.googleapis.com
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemini.google.com
