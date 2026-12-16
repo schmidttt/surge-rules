@@ -33,7 +33,7 @@
     "youtube_unique": 179
   },
   "safety": {
-    "actual_change_ratio": 0.001116,
+    "actual_change_ratio": 0.0,
     "auto_merge_eligible": true,
     "blackmatrix_auto_merged": false,
     "max_change_ratio": 0.1,
@@ -45,8 +45,8 @@
   },
   "schema_version": 2,
   "sukka": {
-    "commit": "102762a0ad4c6be6c749762bf0eba2ac006d09ae",
-    "committed_at": "2026-12-14T09:37:50Z",
+    "commit": "10ccb71e18961208fdfd985a9e45ffdbe6f8535a",
+    "committed_at": "2026-12-16T08:49:00Z",
     "repository": "SukkaW/Surge",
     "requested_ref": "master"
   },
@@ -55,8 +55,8 @@
     "regexp:^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$"
   ],
   "v2fly": {
-    "commit": "ed62611d7bee44136a630e233c29e4cd07cf155c",
-    "committed_at": "2026-12-15T09:08:52Z",
+    "commit": "fbb87d2f0aae61a10d7c06287e97bf3ef120f701",
+    "committed_at": "2026-12-16T03:41:17Z",
     "repository": "v2fly/domain-list-community",
     "requested_ref": "master"
   },
