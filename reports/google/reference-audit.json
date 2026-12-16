@@ -18,8 +18,8 @@
   },
   "schema_version": 3,
   "sukka": {
-    "commit": "102762a0ad4c6be6c749762bf0eba2ac006d09ae",
-    "committed_at": "2026-12-14T09:37:50Z",
+    "commit": "10ccb71e18961208fdfd985a9e45ffdbe6f8535a",
+    "committed_at": "2026-12-16T08:49:00Z",
     "global_google": {
       "counts": {
         "google_ai": 1,
@@ -54,18 +54,6 @@
       {
         "action": "accept-exact-host",
         "evidence": [
-          "https://g.ai/"
-        ],
-        "identity": "domain:g.ai",
-        "reason": "the-exact-host-redirects-to-a-google-ai-search-entry",
-        "sources": [
-          "sukka_ai"
-        ],
-        "target": "GoogleAI"
-      },
-      {
-        "action": "accept-exact-host",
-        "evidence": [
           "https://developers.google.com/recaptcha/docs/faq"
         ],
         "identity": "domain:recaptcha.net",
@@ -79,13 +67,13 @@
     ],
     "covered_by_output": {
       "Google": 648,
-      "GoogleAI": 23,
+      "GoogleAI": 24,
       "YouTube": 5
     },
     "decision_counts": {
-      "accept-exact-host": 2,
+      "accept-exact-host": 1,
       "corroborated-needs-review": 12,
-      "covered": 676,
+      "covered": 677,
       "single-reference-only": 44
     },
     "manual_review": [
