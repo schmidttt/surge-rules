@@ -1,8 +1,8 @@
 # NAME: schmidttt's 115 Emby Ruleset
 # AUTHOR: schmidttt
 # REPO: https://github.com/schmidttt/surge-rules
-# UPDATED: 2026.12.17 09:57:09
-# TOTAL: 35
+# UPDATED: 2026.12.17 10:19:21
+# TOTAL: 36
 #
 # ======== 手工维护域名 ========
 DOMAIN-SUFFIX,115.cn
@@ -27,9 +27,10 @@ DOMAIN,dmit2.origamiart.uk
 DOMAIN,dmit.origamiart.uk
 DOMAIN,sjc.origamiart.uk
 DOMAIN,dee.origamiart.uk
+DOMAIN,hk.origamiart.uk
+DOMAIN,ct.origamiart.uk
 DOMAIN,mwyy.abharuto.online
 DOMAIN,fe.taotu.ink
-DOMAIN,zhezhi.dynv6.net
 AND,((DOMAIN,rp-emby.yx1314.de5.net),(DEST-PORT,80))
 AND,((DOMAIN,er8mm.mobaiemby.site),(DEST-PORT,443))
 #
