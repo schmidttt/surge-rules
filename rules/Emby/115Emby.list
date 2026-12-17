@@ -1,8 +1,8 @@
 # NAME: schmidttt's 115 Emby Ruleset
 # AUTHOR: schmidttt
 # REPO: https://github.com/schmidttt/surge-rules
-# UPDATED: 2026.12.17 10:19:21
-# TOTAL: 36
+# UPDATED: 2026.12.17 23:48:02
+# TOTAL: 37
 #
 # ======== 手工维护域名 ========
 DOMAIN-SUFFIX,115.cn
@@ -40,6 +40,7 @@ DOMAIN,1.cdn.wenjian.de
 DOMAIN,2.cdn.wenjian.de
 DOMAIN,3.cdn.wenjian.de
 DOMAIN,cdn.zhezhi.art
+DOMAIN,cdn.origamiart.fun
 #
 # ======== 精确服务器 IP ========
 # 主服务器
