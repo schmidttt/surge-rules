@@ -45,8 +45,8 @@
   },
   "schema_version": 2,
   "sukka": {
-    "commit": "10ccb71e18961208fdfd985a9e45ffdbe6f8535a",
-    "committed_at": "2026-12-16T08:49:00Z",
+    "commit": "d6b31b459b0c660e901a386f5fbbd64c59dfca46",
+    "committed_at": "2026-12-17T15:53:21Z",
     "repository": "SukkaW/Surge",
     "requested_ref": "master"
   },
@@ -55,8 +55,8 @@
     "regexp:^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$"
   ],
   "v2fly": {
-    "commit": "345470dac5b0f053cfa7733a93a8fc5858baed67",
-    "committed_at": "2026-12-16T14:00:03Z",
+    "commit": "a66d7331c93a0268eb9517b57ca288d1e05f9722",
+    "committed_at": "2026-12-17T20:49:36Z",
     "repository": "v2fly/domain-list-community",
     "requested_ref": "master"
   },
