@@ -24,8 +24,8 @@
   "schema_version": 1,
   "source": {
     "sukka_audit": {
-      "commit": "d6b31b459b0c660e901a386f5fbbd64c59dfca46",
-      "committed_at": "2026-12-17T15:53:21Z",
+      "commit": "4e354535da5f65ece23e562b2cbe07b15b2ce7dc",
+      "committed_at": "2026-12-18T06:59:28Z",
       "repository": "SukkaW/Surge",
       "requested_ref": "master"
     },
