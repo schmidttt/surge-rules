@@ -2,14 +2,14 @@
   "counts": {
     "ai_exclude_patch": 0,
     "ai_include_patch": 2,
-    "ai_output": 193,
-    "domestic_ai_reference": 133,
+    "ai_output": 194,
+    "domestic_ai_reference": 140,
     "google_ai_exclude_patch": 0,
     "google_ai_expanded": 58,
     "google_ai_include_patch": 1,
     "google_ai_output": 59,
     "google_partition_excluded": 58,
-    "overseas_ai_expanded": 250,
+    "overseas_ai_expanded": 251,
     "overseas_ai_unsupported": 1
   },
   "policy": {
@@ -30,8 +30,8 @@
       "requested_ref": "master"
     },
     "v2fly": {
-      "commit": "eed93f0164d3309ec4e987dbac484223820e1b14",
-      "committed_at": "2026-12-19T05:39:03Z",
+      "commit": "091604b5a3d20aa5793bbb8fc92033f9c9f59208",
+      "committed_at": "2026-12-20T10:48:23Z",
       "repository": "v2fly/domain-list-community",
       "requested_ref": "master"
     }
@@ -122,11 +122,11 @@
     }
   ],
   "verification": {
-    "auto_resolved_count": 310,
+    "auto_resolved_count": 311,
     "automatic_decision_counts": {
       "excluded-domestic-partition": 0,
       "excluded-google-partition": 58,
-      "published-ai": 193,
+      "published-ai": 194,
       "published-googleai": 59
     },
     "manual_review": [
