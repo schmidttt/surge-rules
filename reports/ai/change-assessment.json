@@ -1,11 +1,9 @@
 {
-  "actual_change_ratio": 0.003968,
-  "added": [
-    "AI:DOMAIN-SUFFIX,kling.ai"
-  ],
-  "added_count": 1,
+  "actual_change_ratio": 0.0,
+  "added": [],
+  "added_count": 0,
   "auto_merge_eligible": true,
-  "baseline_rules": 252,
+  "baseline_rules": 253,
   "classification": "low-risk",
   "generated_rules": 253,
   "previous_sukka_manual_review_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
