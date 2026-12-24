@@ -23,12 +23,12 @@
     "ads_tagged_in_source": 55,
     "cn_tagged_in_source": 126,
     "exclude_patch": 0,
-    "google_deepmind_unique": 58,
-    "google_expanded": 1136,
-    "google_unique": 1136,
+    "google_deepmind_unique": 61,
+    "google_expanded": 1139,
+    "google_unique": 1139,
     "include_patch": 0,
     "main_output": 897,
-    "product_exact_excluded": 237,
+    "product_exact_excluded": 240,
     "unsupported_regexp_omitted": 2,
     "youtube_unique": 179
   },
@@ -45,8 +45,8 @@
   },
   "schema_version": 2,
   "sukka": {
-    "commit": "e0b9b38c27c4e2aa4940f6734bc986897a1560c6",
-    "committed_at": "2026-12-23T11:20:24Z",
+    "commit": "3bc445468a464fa053597723f87e7747972a81dd",
+    "committed_at": "2026-12-24T14:25:22Z",
     "repository": "SukkaW/Surge",
     "requested_ref": "master"
   },
@@ -55,8 +55,8 @@
     "regexp:^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$"
   ],
   "v2fly": {
-    "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
-    "committed_at": "2026-12-23T12:54:55Z",
+    "commit": "b5a7d40b2d852bd5021a053bd6149c6c6a0db18c",
+    "committed_at": "2026-12-24T14:45:57Z",
     "repository": "v2fly/domain-list-community",
     "requested_ref": "master"
   },
