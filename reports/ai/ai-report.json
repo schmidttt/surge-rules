@@ -24,14 +24,14 @@
   "schema_version": 1,
   "source": {
     "sukka_audit": {
-      "commit": "4e354535da5f65ece23e562b2cbe07b15b2ce7dc",
-      "committed_at": "2026-12-18T06:59:28Z",
+      "commit": "e0b9b38c27c4e2aa4940f6734bc986897a1560c6",
+      "committed_at": "2026-12-23T11:20:24Z",
       "repository": "SukkaW/Surge",
       "requested_ref": "master"
     },
     "v2fly": {
-      "commit": "e94a158378ed32c15e3870bdee757fbfb4f4a62b",
-      "committed_at": "2026-12-21T09:39:54Z",
+      "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+      "committed_at": "2026-12-23T12:54:55Z",
       "repository": "v2fly/domain-list-community",
       "requested_ref": "master"
     }
@@ -39,8 +39,8 @@
   "sukka_audit": {
     "available": true,
     "covered_by_ai": 29,
-    "covered_by_google_ai": 24,
-    "domain_rules": 58,
+    "covered_by_google_ai": 25,
+    "domain_rules": 59,
     "raw_not_covered_by_output": 5,
     "uncovered": 0,
     "unsupported_types": {
@@ -48,7 +48,7 @@
       "URL-REGEX": 1
     },
     "verification": {
-      "auto_resolved_count": 58,
+      "auto_resolved_count": 59,
       "catalog_decisions": [
         {
           "action": "accept-exact-host",
@@ -89,11 +89,11 @@
       ],
       "covered_by_output": {
         "AI": 29,
-        "GoogleAI": 24
+        "GoogleAI": 25
       },
       "decision_counts": {
         "accept-exact-host": 2,
-        "covered": 53,
+        "covered": 54,
         "exclude-shared-service": 1,
         "single-reference-only": 2
       },
@@ -107,10 +107,10 @@
         "network_observations_are_not_a_hard_gate": true,
         "single_reference_only_is_auto_resolved": true
       },
-      "reference_rule_count": 58,
+      "reference_rule_count": 59,
       "schema_version": 1,
       "source_rule_counts": {
-        "sukka": 58
+        "sukka": 59
       }
     }
   },
