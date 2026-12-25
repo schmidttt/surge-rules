@@ -14,6 +14,7 @@ import urllib.request
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from shared.ai_core import AI_CORE, GOOGLE_AI_CORE, missing_core_rules
 from shared.reference_verifier import (
     ReferenceVerificationError,
     load_resolution_catalog,
@@ -250,21 +251,11 @@ def validate_cross_outputs(all_rules: Dict[str, List[str]]) -> None:
         )
 
     required = {
-        "rules/GoogleAI/GoogleAI.list": {
-            "DOMAIN-SUFFIX,gemini.google.com",
-            "DOMAIN-SUFFIX,deepmind.com",
-            "DOMAIN-SUFFIX,generativelanguage.googleapis.com",
-        },
-        "rules/AI/AI.list": {
-            "DOMAIN-SUFFIX,openai.com",
-            "DOMAIN-SUFFIX,chatgpt.com",
-            "DOMAIN-SUFFIX,anthropic.com",
-            "DOMAIN-SUFFIX,claude.ai",
-            "DOMAIN-SUFFIX,perplexity.ai",
-        },
+        "rules/GoogleAI/GoogleAI.list": GOOGLE_AI_CORE,
+        "rules/AI/AI.list": AI_CORE,
     }
     for path, core_rules in required.items():
-        missing = sorted(core_rules.difference(all_rules[path]))
+        missing = missing_core_rules(all_rules[path], core_rules)
         if missing:
             raise ValidationError(
                 "{} is missing core rules: {}".format(path, missing)

@@ -15,6 +15,7 @@ SCRIPTS_ROOT = Path(__file__).resolve().parents[1]
 if str(SCRIPTS_ROOT) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_ROOT))
 
+from shared.ai_core import AI_CORE, GOOGLE_AI_CORE, missing_core_rules  # noqa: E402
 from shared.v2fly import (  # noqa: E402
     BuildError,
     Rule,
@@ -49,22 +50,6 @@ SUKKA_REPOSITORY = "SukkaW/Surge"
 SUKKA_DEFAULT_REF = "master"
 SUKKA_AI_PATH = "Source/non_ip/ai.conf"
 
-GOOGLE_AI_CORE = frozenset(
-    {
-        ("domain", "gemini.google.com"),
-        ("domain", "generativelanguage.googleapis.com"),
-        ("domain", "deepmind.com"),
-    }
-)
-AI_CORE = frozenset(
-    {
-        ("domain", "openai.com"),
-        ("domain", "chatgpt.com"),
-        ("domain", "anthropic.com"),
-        ("domain", "claude.ai"),
-        ("domain", "perplexity.ai"),
-    }
-)
 MINIMUM_GOOGLE_AI_RULES = 30
 MINIMUM_AI_RULES = 100
 MAX_BUILD_CHANGE_RATIO = 0.30
@@ -197,15 +182,13 @@ def validate_outputs(
     existing_ai: Sequence[Rule],
     allow_large_change: bool,
 ) -> None:
-    google_ids = {rule.identity for rule in google_ai}
-    ai_ids = {rule.identity for rule in ai}
     if len(google_ai) < MINIMUM_GOOGLE_AI_RULES:
         raise BuildError("GoogleAI.list would contain too few rules")
     if len(ai) < MINIMUM_AI_RULES:
         raise BuildError("AI.list would contain too few rules")
 
-    missing_google = sorted(GOOGLE_AI_CORE.difference(google_ids))
-    missing_ai = sorted(AI_CORE.difference(ai_ids))
+    missing_google = missing_core_rules(map(rule_to_surge, google_ai), GOOGLE_AI_CORE)
+    missing_ai = missing_core_rules(map(rule_to_surge, ai), AI_CORE)
     if missing_google:
         raise BuildError("Google AI core rules disappeared: {}".format(missing_google))
     if missing_ai:
@@ -246,7 +229,15 @@ def validate_outputs(
             continue
         new = {rule.identity for rule in rules}
         old = {rule.identity for rule in existing}
-        ratio = len(new.symmetric_difference(old)) / max(len(old), 1)
+        added = new - old
+        removed = old - new
+        changes = len(added) + len(removed)
+        if name == "GoogleAI.list":
+            # Count a domain/full switch once for the build limit only.
+            # assess_change still records both identities and requires review.
+            switched = {host for _, host in added} & {host for _, host in removed}
+            changes -= len(switched)
+        ratio = changes / len(old)
         if ratio > MAX_BUILD_CHANGE_RATIO:
             raise BuildError(
                 "{} churn is {:.1%}, above {:.1%}".format(

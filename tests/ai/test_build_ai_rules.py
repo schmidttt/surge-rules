@@ -16,7 +16,8 @@ assert SPEC.loader is not None
 sys.modules[SPEC.name] = MODULE
 SPEC.loader.exec_module(MODULE)
 
-from shared.v2fly import Rule, load_local_tree, render_rules
+from shared.v2fly import Rule, load_local_tree, parse_rule_token, render_rules
+from validate_repository import ValidationError, validate_cross_outputs
 
 
 def make_tree():
@@ -98,6 +99,75 @@ class BuildTests(unittest.TestCase):
             google_ai,
         )
         self.assertFalse(text.endswith("\n"))
+
+
+class GoogleAIMigrationTests(unittest.TestCase):
+    host = "generativelanguage.googleapis.com"
+
+    def setUp(self):
+        google_ai, self.ai, _, _, _ = MODULE.build_rules(make_tree(), [], [], [], [])
+        self.base = [r for r in google_ai if r.value != self.host]
+        self.suffix = Rule("domain", self.host)
+        self.exact = parse_rule_token("full:" + self.host)
+
+    def validate(self, rules, existing=()):
+        with mock.patch.object(MODULE, "MINIMUM_GOOGLE_AI_RULES", 1), mock.patch.object(
+            MODULE, "MINIMUM_AI_RULES", 1
+        ):
+            MODULE.validate_outputs(rules, self.ai, [], [], existing, self.ai, False)
+
+    def validate_repository(self, rules):
+        validate_cross_outputs({
+            "rules/Game/Game.list": [],
+            "rules/GameCN/GameCN.list": [],
+            "rules/GoogleCN/GoogleCN.list": [],
+            "rules/Google/Google.list": [],
+            "rules/GoogleAI/GoogleAI.list": [MODULE.rule_to_surge(r) for r in rules],
+            "rules/AI/AI.list": [MODULE.rule_to_surge(r) for r in self.ai],
+        })
+
+    def test_both_checks_accept_explicit_api_host_in_either_form(self):
+        for rule in (self.exact, self.suffix):
+            with self.subTest(kind=rule.kind):
+                self.validate(self.base + [rule])
+                self.validate_repository(self.base + [rule])
+
+    def test_missing_api_host_or_parent_only_fails_both_checks(self):
+        for extra in ([], [Rule("domain", "googleapis.com")]):
+            with self.subTest(extra=extra):
+                with self.assertRaisesRegex(MODULE.BuildError, self.host):
+                    self.validate(self.base + extra)
+                with self.assertRaisesRegex(ValidationError, self.host):
+                    self.validate_repository(self.base + extra)
+
+    def test_gemini_still_requires_suffix_coverage(self):
+        rules = [self.exact, Rule("domain", "deepmind.com"), Rule("full", "gemini.google.com")]
+        with self.assertRaisesRegex(MODULE.BuildError, "gemini.google.com"):
+            self.validate(rules)
+        with self.assertRaisesRegex(ValidationError, "gemini.google.com"):
+            self.validate_repository(rules)
+
+    def test_matching_scope_change_counts_once_for_build_but_still_needs_review(self):
+        common = self.base + [Rule("domain", "example.org")]
+        old = common + [self.suffix]
+        new = common + [self.exact]
+        self.validate(new, old)  # One changed host out of four, below 30%.
+        assessment = MODULE.assess_change(
+            new, self.ai, old, self.ai, [], set(), {"available": True, "uncovered": 0}, None
+        )
+        self.assertEqual(assessment["added"], ["GoogleAI:DOMAIN," + self.host])
+        self.assertEqual(assessment["removed"], ["GoogleAI:DOMAIN-SUFFIX," + self.host])
+        self.assertIn("rules-removed", assessment["reasons"])
+        self.assertFalse(assessment["auto_merge_eligible"])
+
+    def test_replacing_a_host_or_changing_too_many_still_fails(self):
+        common = self.base + [self.exact]
+        with self.assertRaisesRegex(MODULE.BuildError, "churn"):
+            self.validate(
+                common + [Rule("full", "new.org")], common + [Rule("full", "old.org")]
+            )
+        with self.assertRaisesRegex(MODULE.BuildError, "churn"):
+            self.validate(common, self.base + [self.suffix])  # One out of three.
 
 
 class AuditTests(unittest.TestCase):
