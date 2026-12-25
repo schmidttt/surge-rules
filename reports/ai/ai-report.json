@@ -5,11 +5,11 @@
     "ai_output": 194,
     "domestic_ai_reference": 140,
     "google_ai_exclude_patch": 0,
-    "google_ai_expanded": 58,
+    "google_ai_expanded": 61,
     "google_ai_include_patch": 1,
-    "google_ai_output": 59,
-    "google_partition_excluded": 58,
-    "overseas_ai_expanded": 251,
+    "google_ai_output": 62,
+    "google_partition_excluded": 61,
+    "overseas_ai_expanded": 254,
     "overseas_ai_unsupported": 1
   },
   "policy": {
@@ -24,14 +24,14 @@
   "schema_version": 1,
   "source": {
     "sukka_audit": {
-      "commit": "e0b9b38c27c4e2aa4940f6734bc986897a1560c6",
-      "committed_at": "2026-12-23T11:20:24Z",
+      "commit": "3bc445468a464fa053597723f87e7747972a81dd",
+      "committed_at": "2026-12-24T14:25:22Z",
       "repository": "SukkaW/Surge",
       "requested_ref": "master"
     },
     "v2fly": {
-      "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
-      "committed_at": "2026-12-23T12:54:55Z",
+      "commit": "2c22408bf551d648cad456c14499ca7a508e8952",
+      "committed_at": "2026-12-25T10:43:04Z",
       "repository": "v2fly/domain-list-community",
       "requested_ref": "master"
     }
@@ -39,9 +39,9 @@
   "sukka_audit": {
     "available": true,
     "covered_by_ai": 29,
-    "covered_by_google_ai": 25,
+    "covered_by_google_ai": 22,
     "domain_rules": 59,
-    "raw_not_covered_by_output": 5,
+    "raw_not_covered_by_output": 8,
     "uncovered": 0,
     "unsupported_types": {
       "DOMAIN-KEYWORD": 2,
@@ -89,13 +89,13 @@
       ],
       "covered_by_output": {
         "AI": 29,
-        "GoogleAI": 25
+        "GoogleAI": 22
       },
       "decision_counts": {
         "accept-exact-host": 2,
-        "covered": 54,
+        "covered": 51,
         "exclude-shared-service": 1,
-        "single-reference-only": 2
+        "single-reference-only": 5
       },
       "manual_review": [],
       "manual_review_count": 0,
@@ -122,12 +122,12 @@
     }
   ],
   "verification": {
-    "auto_resolved_count": 311,
+    "auto_resolved_count": 317,
     "automatic_decision_counts": {
       "excluded-domestic-partition": 0,
-      "excluded-google-partition": 58,
+      "excluded-google-partition": 61,
       "published-ai": 194,
-      "published-googleai": 59
+      "published-googleai": 62
     },
     "manual_review": [
       {
