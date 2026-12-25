@@ -1,6 +1,6 @@
 # Game / GameCN 自动审查报告
 
-- v2fly 提交：`b5a7d40b2d852bd5021a053bd6149c6c6a0db18c`
+- v2fly 提交：`2c22408bf551d648cad456c14499ca7a508e8952`
 - 自动结论：`low-risk`
 - `Game.list`：190 条
 - `GameCN.list`：29 条
