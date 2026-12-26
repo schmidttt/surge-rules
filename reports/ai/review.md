@@ -2,7 +2,7 @@
 
 - v2fly 提交：`2c22408bf551d648cad456c14499ca7a508e8952`
 - Sukka 对照提交：`3bc445468a464fa053597723f87e7747972a81dd`
-- 自动结论：`review-required`
+- 自动结论：`low-risk`
 - `GoogleAI.list`：62 条
 - `AI.list`：194 条
 - 国内 AI 参考集合：140 条（不发布）
