@@ -45,8 +45,8 @@
   },
   "schema_version": 2,
   "sukka": {
-    "commit": "3bc445468a464fa053597723f87e7747972a81dd",
-    "committed_at": "2026-12-24T14:25:22Z",
+    "commit": "694b5277df975b15c502479241c5eaaf30f05860",
+    "committed_at": "2026-12-27T10:34:40Z",
     "repository": "SukkaW/Surge",
     "requested_ref": "master"
   },
