@@ -12,16 +12,16 @@
       "committed_at": "2026-10-27T21:45:18Z",
       "domain_rules": 179,
       "entries_persisted": false,
-      "exact_common_rules": 176,
+      "exact_common_rules": 171,
       "non_domain_types": {
         "DOMAIN-KEYWORD": 1,
         "IP-CIDR": 2,
         "IP-CIDR6": 1,
         "USER-AGENT": 7
       },
-      "not_covered_by_generated_count": 3,
-      "only_generated_count": 3,
-      "only_reference_count": 3,
+      "not_covered_by_generated_count": 8,
+      "only_generated_count": 23,
+      "only_reference_count": 8,
       "repository": "blackmatrix7/ios_rule_script",
       "requested_ref": "master"
     },
@@ -43,11 +43,11 @@
     "auto_resolved_count": 181,
     "catalog_decisions": [],
     "covered_by_output": {
-      "YouTube": 178
+      "YouTube": 173
     },
     "decision_counts": {
-      "covered": 178,
-      "single-reference-only": 3
+      "covered": 173,
+      "single-reference-only": 8
     },
     "manual_review": [],
     "manual_review_count": 0,
