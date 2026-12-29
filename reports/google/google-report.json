@@ -23,14 +23,14 @@
     "ads_tagged_in_source": 55,
     "cn_tagged_in_source": 126,
     "exclude_patch": 0,
-    "google_deepmind_unique": 61,
-    "google_expanded": 1139,
-    "google_unique": 1139,
+    "google_deepmind_unique": 63,
+    "google_expanded": 1156,
+    "google_unique": 1156,
     "include_patch": 0,
     "main_output": 897,
-    "product_exact_excluded": 240,
+    "product_exact_excluded": 257,
     "unsupported_regexp_omitted": 2,
-    "youtube_unique": 179
+    "youtube_unique": 194
   },
   "safety": {
     "actual_change_ratio": 0.0,
@@ -55,8 +55,8 @@
     "regexp:^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$"
   ],
   "v2fly": {
-    "commit": "2c22408bf551d648cad456c14499ca7a508e8952",
-    "committed_at": "2026-12-25T10:43:04Z",
+    "commit": "3a53715eba601416e75ec5b656bf8ca2f7d08dcb",
+    "committed_at": "2026-12-29T02:19:03Z",
     "repository": "v2fly/domain-list-community",
     "requested_ref": "master"
   },
