@@ -19,7 +19,7 @@
         "USER-AGENT": 1
       },
       "not_covered_by_generated_count": 16,
-      "only_generated_count": 28,
+      "only_generated_count": 32,
       "only_reference_count": 16,
       "repository": "blackmatrix7/ios_rule_script",
       "requested_ref": "master"

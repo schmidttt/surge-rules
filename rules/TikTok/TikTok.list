@@ -1,8 +1,8 @@
 # NAME: schmidttt's TikTok Ruleset
 # AUTHOR: schmidttt
 # REPO: https://github.com/schmidttt/surge-rules
-# UPDATED: 2026.12.29 10:19:03
-# TOTAL: 44
+# UPDATED: 2026.12.30 09:15:59
+# TOTAL: 48
 #
 # ======== 上游同步规则 ========
 DOMAIN,p16-tiktok-dm-sticker-sign-sg.ibyteimg.com
@@ -11,6 +11,10 @@ DOMAIN,roovza-launches.appsflyersdk.com
 DOMAIN,roovza.inapps.appsflyersdk.com
 DOMAIN,roovza.launches.appsflyersdk.com
 DOMAIN,roovza.skadsdk.appsflyersdk.com
+DOMAIN-SUFFIX,ads-api.tiktok.com
+DOMAIN-SUFFIX,ads-sg.tiktok.com
+DOMAIN-SUFFIX,ads.tiktok.com
+DOMAIN-SUFFIX,analytics-sg.tiktok.com
 DOMAIN-SUFFIX,analytics.tiktok.com
 DOMAIN-SUFFIX,bytedapm.com
 DOMAIN-SUFFIX,byteoversea.com
