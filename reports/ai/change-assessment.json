@@ -1,14 +1,13 @@
 {
-  "actual_change_ratio": 0.007812,
+  "actual_change_ratio": 0.003876,
   "added": [
-    "GoogleAI:DOMAIN-SUFFIX,stitch.google.com",
-    "GoogleAI:DOMAIN,stitch.googleapis.com"
+    "GoogleAI:DOMAIN-SUFFIX,google.ai"
   ],
-  "added_count": 2,
+  "added_count": 1,
   "auto_merge_eligible": true,
-  "baseline_rules": 256,
+  "baseline_rules": 258,
   "classification": "low-risk",
-  "generated_rules": 258,
+  "generated_rules": 259,
   "previous_sukka_manual_review_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "previous_sukka_uncovered": 0,
   "reasons": [],
