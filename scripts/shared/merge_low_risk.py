@@ -4,12 +4,19 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
+import sys
 import time
 from pathlib import Path, PurePosixPath
 from typing import Callable, Mapping, Optional, Sequence
 from urllib.parse import quote, urlencode, urlparse
+
+
+SCRIPTS_ROOT = Path(__file__).resolve().parents[1]
+if str(SCRIPTS_ROOT) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_ROOT))
 
 
 GhRunner = Callable[[Sequence[str]], str]
@@ -48,7 +55,28 @@ def load_assessment(path: Path) -> Mapping[str, object]:
         raise AutoMergeError("assessment is not eligible for auto-merge")
     if payload.get("reasons") != []:
         raise AutoMergeError("low-risk assessment must not contain review reasons")
+    review = payload.get("automatic_review")
+    if review is not None:
+        if not isinstance(review, dict) or review.get("decision") != "verified":
+            raise AutoMergeError("automatic review did not pass")
+    elif payload.get("removed_count", 0) or payload.get("removed"):
+        raise AutoMergeError("removals require a verified review")
     return payload
+
+
+def verify_review_outputs(path: Path, review: Mapping[str, object], base: str) -> None:
+    from shared.auto_review import OUTPUTS, list_path
+
+    group = path.parent.name
+    hashes = review.get("output_sha256")
+    if not base or review.get("base_sha") != base:
+        raise AutoMergeError("automatic review baseline changed")
+    if group not in OUTPUTS or not isinstance(hashes, dict) or set(hashes) != set(OUTPUTS[group]):
+        raise AutoMergeError("automatic review lacks output hashes")
+    for name in OUTPUTS[group]:
+        data = (path.resolve().parents[2] / list_path(name)).read_bytes()
+        if hashlib.sha256(data).hexdigest() != hashes[name]:
+            raise AutoMergeError("reviewed output changed: {}".format(name))
 
 
 def parse_pr_url(pr_url: str, repository: str) -> int:
@@ -357,7 +385,13 @@ def validate_and_merge(
     sleeper: Sleeper = time.sleep,
     max_base_refreshes: int = 8,
 ) -> str:
-    load_assessment(assessment_path)
+    review = load_assessment(assessment_path).get("automatic_review")
+    protected = list(allowed_paths)
+    if review is not None:
+        verify_review_outputs(assessment_path, review, expected_base_sha)
+        # A verified decision depends on other route tables and the audit logic.
+        # These are base dependencies only, never extra PR write permissions.
+        protected.extend(["rules", "patches", "references", "scripts", ".github/workflows"])
     pr_number = parse_pr_url(pr_url, repository)
     metadata = pr_metadata(repository, pr_url, gh_runner)
     branch = str(metadata["headRefName"])
@@ -389,7 +423,7 @@ def validate_and_merge(
                 repository,
                 synced_base_sha,
                 current_base_sha,
-                allowed_paths,
+                protected,
                 gh_runner,
             )
             old_head_sha = head_sha
@@ -407,7 +441,7 @@ def validate_and_merge(
                 repository,
                 synced_base_sha,
                 merged_base_sha,
-                allowed_paths,
+                protected,
                 gh_runner,
             )
             synced_base_sha = merged_base_sha
