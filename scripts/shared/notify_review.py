@@ -137,6 +137,22 @@ def render_comment(
     ]
     if not reason_lines:
         reason_lines = ["- 未提供具体原因，请查看变更报告。"]
+    review = assessment.get("automatic_review")
+    if isinstance(review, dict) and review.get("decision") == "manual":
+        code = review.get("reason")
+        explanation = {
+            "unexplained-removal-or-scope-change": "旧规则失去覆盖或匹配范围变化需要确认",
+            "direct-route-change": "直连规则发生变更",
+            "cross-policy-overlap": "新范围与其他策略的规则重叠",
+            "verified-limit-exceeded": "有效变更超过自动复核上限",
+            "new-parent-suffix": "新父域扩大了原有匹配范围",
+            "broad-suffix": "新增匹配范围过宽",
+            "review-input-changed": "构建时补丁、参考目录或脚本有未提交的变化",
+            "delta-mismatch": "审核报告和实际增删不一致",
+            "audit-changed": "审核证据发生变化",
+            "rebuild-mismatch": "按固定上游重建的规则与待发布文件不同",
+        }.get(code, "证据不足或核对失败，请查看 change-assessment.json")
+        reason_lines.append("- 自动复核未通过，" + explanation)
     manual_count = manual_review_count(assessment)
     lines = [
         "<!-- surge-rules-review:{}:{} -->".format(product, fingerprint),

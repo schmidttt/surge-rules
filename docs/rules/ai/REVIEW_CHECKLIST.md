@@ -5,7 +5,7 @@
 - [ ] 确认 `GoogleAI.list` 指向 `🔍 Google`，`AI.list` 指向
       `🤖 Intelligence`。
 - [ ] 确认 GoogleAI 位于 AI 之前，且两者均早于通用 Google。
-- [ ] 确认 `change-assessment.json` 没有删除或异常大比例变化。
+- [ ] 查看 `change-assessment.json` 的原始增删和自动复核结论，确认没有无法解释的覆盖损失。
 - [ ] 检查 `unsupported_omitted`；新增 regexp/keyword 不得静默放大。
 - [ ] 只检查 `sukka_audit.verification.manual_review`；单一参考差异无需逐项
       查询，人工审核集合变化时不直接合并。

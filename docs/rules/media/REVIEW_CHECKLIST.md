@@ -1,6 +1,6 @@
 # YouTube / TikTok / BiliBili 同步审核清单
 
-正常的少量纯新增可以由工作流自动合并。出现 `review-required` 时按以下顺序检查：
+收到审核通知时先看 `automatic_review.reason`（若有）和[复核标准](../VERIFICATION.md#自动复核)，再检查以下项目。
 
 1. 查看 `change-assessment.json` 的 `reasons`、新增和删除数量。
 2. 任何删除都核对 v2fly 对应提交，确认不是误删、改名或上游解析异常。

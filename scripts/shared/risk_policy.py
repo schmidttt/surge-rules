@@ -5,8 +5,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Mapping, Optional, Sequence
+
+
+SCRIPTS_ROOT = Path(__file__).resolve().parents[1]
+if str(SCRIPTS_ROOT) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_ROOT))
+
+from shared.auto_review import review  # noqa: E402
 
 
 MEDIUM_RISK_REASONS = {
@@ -67,7 +75,7 @@ def normalize_file(path: Path) -> str:
         raise RiskPolicyError("could not read assessment: {}".format(path)) from exc
     if not isinstance(payload, dict):
         raise RiskPolicyError("assessment root must be an object")
-    normalized = normalize_assessment(payload)
+    normalized = review(path, normalize_assessment(payload))
     path.write_text(
         json.dumps(normalized, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
