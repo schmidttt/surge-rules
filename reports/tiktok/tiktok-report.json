@@ -1,17 +1,17 @@
 {
   "counts": {
-    "ads_tagged_in_source": 1,
+    "ads_tagged_in_source": 3,
     "exclude_patch": 0,
     "include_patch": 4,
-    "not_cn_tagged_in_source": 40,
-    "output": 44,
-    "source_expanded": 40,
-    "source_unique": 40
+    "not_cn_tagged_in_source": 44,
+    "output": 48,
+    "source_expanded": 44,
+    "source_unique": 44
   },
   "product": "TikTok",
   "safety": {
-    "actual_change_ratio": 0.0,
-    "auto_merge_eligible": true,
+    "actual_change_ratio": 0.090909,
+    "auto_merge_eligible": false,
     "blackmatrix_auto_merged": false,
     "formal_upstream": "v2fly/domain-list-community",
     "routing_policy_embedded": false,
@@ -22,16 +22,16 @@
   "schema_version": 1,
   "unsupported_omitted": [],
   "v2fly": {
-    "commit": "3a53715eba601416e75ec5b656bf8ca2f7d08dcb",
-    "committed_at": "2026-12-29T02:19:03Z",
+    "commit": "48201d930bfb26906f8346be95db86bba1655d38",
+    "committed_at": "2026-12-30T01:15:59Z",
     "list": "tiktok",
     "repository": "v2fly/domain-list-community",
     "requested_ref": "master"
   },
   "verification": {
-    "auto_resolved_count": 44,
+    "auto_resolved_count": 48,
     "automatic_decision_counts": {
-      "published": 44
+      "published": 48
     },
     "manual_review": [],
     "manual_review_count": 0,
