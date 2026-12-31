@@ -660,8 +660,8 @@
   },
   "schema_version": 1,
   "source": {
-    "commit": "a2754c673baeab51b8a9a18f332b9cf0051536e2",
-    "committed_at": "2026-12-30T01:22:00Z",
+    "commit": "eb1a975c2602c0a031879c6754dd9b9fcaf99106",
+    "committed_at": "2026-12-30T13:55:11Z",
     "repository": "v2fly/domain-list-community",
     "requested_ref": "master"
   },
