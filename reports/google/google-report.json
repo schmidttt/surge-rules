@@ -17,23 +17,23 @@
     "common_domain_rules": 613,
     "note": "Aggregate comparison only; BlackMatrix7 entries are neither merged nor persisted in this repository.",
     "only_blackmatrix_count": 72,
-    "only_v2fly_generated_count": 284
+    "only_v2fly_generated_count": 286
   },
   "counts": {
-    "ads_tagged_in_source": 55,
+    "ads_tagged_in_source": 56,
     "cn_tagged_in_source": 126,
     "exclude_patch": 0,
     "google_deepmind_unique": 64,
-    "google_expanded": 1157,
-    "google_unique": 1157,
+    "google_expanded": 1159,
+    "google_unique": 1159,
     "include_patch": 0,
-    "main_output": 897,
+    "main_output": 899,
     "product_exact_excluded": 258,
     "unsupported_regexp_omitted": 2,
     "youtube_unique": 194
   },
   "safety": {
-    "actual_change_ratio": 0.0,
+    "actual_change_ratio": 0.00223,
     "auto_merge_eligible": true,
     "blackmatrix_auto_merged": false,
     "max_change_ratio": 0.1,
@@ -45,8 +45,8 @@
   },
   "schema_version": 2,
   "sukka": {
-    "commit": "694b5277df975b15c502479241c5eaaf30f05860",
-    "committed_at": "2026-12-27T10:34:40Z",
+    "commit": "00fe0f873233e43ff445dcb42ec1784f137307f9",
+    "committed_at": "2026-12-30T15:43:24Z",
     "repository": "SukkaW/Surge",
     "requested_ref": "master"
   },
@@ -55,15 +55,15 @@
     "regexp:^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$"
   ],
   "v2fly": {
-    "commit": "4cd51a28285acfbbc095d6e1d92dd625b9e365f0",
-    "committed_at": "2026-12-29T08:38:35Z",
+    "commit": "eb1a975c2602c0a031879c6754dd9b9fcaf99106",
+    "committed_at": "2026-12-30T13:55:11Z",
     "repository": "v2fly/domain-list-community",
     "requested_ref": "master"
   },
   "verification": {
-    "auto_resolved_count": 897,
+    "auto_resolved_count": 899,
     "automatic_decision_counts": {
-      "published": 897
+      "published": 899
     },
     "manual_review": [
       {
