@@ -22,8 +22,8 @@
   "schema_version": 1,
   "unsupported_omitted": [],
   "v2fly": {
-    "commit": "48201d930bfb26906f8346be95db86bba1655d38",
-    "committed_at": "2026-12-30T01:15:59Z",
+    "commit": "eb1a975c2602c0a031879c6754dd9b9fcaf99106",
+    "committed_at": "2026-12-30T13:55:11Z",
     "list": "youtube",
     "repository": "v2fly/domain-list-community",
     "requested_ref": "master"
