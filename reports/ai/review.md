@@ -1,10 +1,10 @@
 # GoogleAI / AI 自动审查报告
 
-- v2fly 提交：`a2754c673baeab51b8a9a18f332b9cf0051536e2`
-- Sukka 对照提交：`694b5277df975b15c502479241c5eaaf30f05860`
+- v2fly 提交：`eb1a975c2602c0a031879c6754dd9b9fcaf99106`
+- Sukka 对照提交：`00fe0f873233e43ff445dcb42ec1784f137307f9`
 - 自动结论：`low-risk`
 - `GoogleAI.list`：65 条
-- `AI.list`：194 条
+- `AI.list`：195 条
 - 国内 AI 参考集合：147 条（不发布）
 - 无法安全转换或需要隔离：1 条
 
