@@ -24,14 +24,14 @@
   "schema_version": 1,
   "source": {
     "sukka_audit": {
-      "commit": "00fe0f873233e43ff445dcb42ec1784f137307f9",
-      "committed_at": "2026-12-30T15:43:24Z",
+      "commit": "a4a5e43b54e804273ed3747055bef11e12bcaef2",
+      "committed_at": "2026-12-31T13:57:34Z",
       "repository": "SukkaW/Surge",
       "requested_ref": "master"
     },
     "v2fly": {
-      "commit": "eb1a975c2602c0a031879c6754dd9b9fcaf99106",
-      "committed_at": "2026-12-30T13:55:11Z",
+      "commit": "a54b319844636541ebe75d7b0d35cf390cd631a6",
+      "committed_at": "2026-12-31T06:32:24Z",
       "repository": "v2fly/domain-list-community",
       "requested_ref": "master"
     }
