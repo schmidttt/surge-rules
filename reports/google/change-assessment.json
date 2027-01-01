@@ -1,13 +1,10 @@
 {
-  "actual_change_count": 2,
-  "actual_change_ratio": 0.00223,
-  "added": [
-    "DOMAIN-SUFFIX,adsbygoogle.com",
-    "DOMAIN-SUFFIX,googlegroups.com"
-  ],
-  "added_count": 2,
+  "actual_change_count": 0,
+  "actual_change_ratio": 0.0,
+  "added": [],
+  "added_count": 0,
   "auto_merge_eligible": true,
-  "baseline_rules": 897,
+  "baseline_rules": 899,
   "classification": "low-risk",
   "generated_rules": 899,
   "increased_reference_manual_review": {},
